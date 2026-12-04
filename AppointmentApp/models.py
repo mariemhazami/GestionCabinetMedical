@@ -24,7 +24,7 @@ class Appointment(models.Model):
     appointment_date=models.DateTimeField(blank=False)
     def clean(self):
         modified_date=self._state.adding or(Appointment.objects.filter(pk=self.pk,appointment_date=self.appointment_date).exists())
-        if self.appointment_date <= timezone.localdate():
+        if self.appointment_date <= timezone.now():
             raise ValidationError("Appointment date cannot be in the past.")
     class Meta():
             ordering=['appointment_date']
